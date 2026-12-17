@@ -125,6 +125,12 @@ For example: ::
 
     { CP:Bloggs Joe, PU:Jones, FA:McDonald, FA: Smith }
 
+If crewlists appear on consecutive lines or are separated only by blank lines,
+the crewlists are merged, i.e. this gives the same result as the example above: ::
+
+    { CP:Bloggs Joe, PU:Jones}
+    { FA:McDonald, FA: Smith }
+
 An empty set of braces can be used if you want to prevent previous
 crews being carried forward: ::
 

@@ -150,6 +150,7 @@ class Parser():
         self.aircraft = Aircraft("", "", "")
         self.class_lookup: dict[str, str] = {}
         self.crewlist: list[Crewmember] = []
+        self.merge_next_crewlist = False
 
     def __parse_date(self, mo: re.Match) -> dt.date:
         assert mo
@@ -195,7 +196,8 @@ class Parser():
         return self.aircraft
 
     def __parse_crewlist(self, mo: re.Match) -> list[Crewmember]:
-        self.crewlist = []
+        if not self.merge_next_crewlist:
+            self.crewlist = []
         try:
             crew = mo.group(1).strip()
             if not crew:
@@ -322,6 +324,8 @@ class Parser():
                         ret = func(mo)
                     except _VE as e:
                         raise ValidationError(c + 1, e.message, mo.group(0))
+                    self.merge_next_crewlist = (
+                        True if entry_type == "crewlist" else False)
                     hook and hook(line, c + 1, entry_type, cast(ParseRet, ret))
                     break
             else:

@@ -144,6 +144,8 @@ BRS/BFS 1100/1200 ins #belfast
 N2:320
 / 1300/1400 ins:20 test
 {CP: Bloggs}
+
+{FO: Multiline}
 / 1600/1700 p0 spo
 {}
 +
@@ -200,7 +202,8 @@ BRS/NCE 1100/1300 ld:3
                 efj.Aircraft("N2", "320", "mc"),
                 efj.Airports("BRS", "BFS"),
                 "Bloggs", ("spo",), "",
-                (efj.Crewmember("CP", "Bloggs"),)),
+                (efj.Crewmember("CP", "Bloggs"),
+                 efj.Crewmember("FO", "Multiline"))),
             efj.Sector(
                 dt.datetime(2024, 1, 22, 11), 120,
                 efj.Roles(p1=120),
