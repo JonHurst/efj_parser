@@ -324,8 +324,7 @@ class Parser():
                         ret = func(mo)
                     except _VE as e:
                         raise ValidationError(c + 1, e.message, mo.group(0))
-                    self.merge_next_crewlist = (
-                        True if entry_type == "crewlist" else False)
+                    self.merge_next_crewlist = (entry_type == "crewlist")
                     hook and hook(line, c + 1, entry_type, cast(ParseRet, ret))
                     break
             else:
